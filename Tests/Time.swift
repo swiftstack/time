@@ -19,6 +19,23 @@ func duration() {
     #expect(future.components.seconds == time.components.seconds + 5)
 }
 
+@Test(arguments: [-1_500, -1_000, -1, 0, 999, 1_000, 1_500])
+func durationUnits(_ milliseconds: Int) {
+    let expected = Duration(
+        seconds: milliseconds / 1_000,
+        nanoseconds: milliseconds % 1_000 * 1_000_000
+    )
+    #expect(milliseconds.ms == expected)
+    #expect((milliseconds * 1_000).us == expected)
+    #expect((milliseconds * 1_000_000).ns == expected)
+}
+
+@Test
+func durationUnitsForLongerIntervals() {
+    #expect(10_000.ms == 10.s)
+    #expect(60_000_000.us == 60.s)
+}
+
 @Test 
 func equatable() {
     #expect(

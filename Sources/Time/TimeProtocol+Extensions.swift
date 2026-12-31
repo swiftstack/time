@@ -64,15 +64,15 @@ extension IntegerLiteralType {
     }
 
     public var ms: Duration {
-        return .init(seconds: self / 1_000, nanoseconds: self * 1_000_000)
+        return .milliseconds(self)
     }
 
     public var us: Duration {
-        return .init(seconds: self / 1_000_000, nanoseconds: self * 1_000)
+        return .microseconds(self)
     }
 
     public var ns: Duration {
-        return .init(seconds: self / 1_000_000_000, nanoseconds: self)
+        return .nanoseconds(self)
     }
 }
 
